@@ -12,6 +12,7 @@
       "color": "#fff1de"
     },
     "spread": {
+      "variant": "upright",
       "paper": "#fff1de",
       "ribbon": "#ffc8ad",
       "ink": "#b92b37",

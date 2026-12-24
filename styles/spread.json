@@ -1,6 +1,6 @@
 {
   "name": "spread",
-  "description": "Dãy ảnh dọc nối liền với máy nghiêng và điểm nhấn tuỳ chọn.",
+  "description": "Dãy ảnh dọc nối liền với máy thẳng hoặc nghiêng qua đường cắt và điểm nhấn tuỳ chọn.",
   "layout": "center",
   "background": {"type": "solid", "color": "#103b35"},
   "spread": {
@@ -13,5 +13,5 @@
     "subColor": "#e5f4ed", "subWeight": 500, "subSize": 0.039,
     "align": "left", "maxLines": 2, "subMaxLines": 2
   },
-  "device": {"frame": "auto", "width": 0.74, "angle": 11, "shadow": 0.20, "edge": "#999f9c"}
+  "device": {"frame": "auto", "width": 0.74, "angle": 0, "shadow": 0.20, "edge": "#999f9c"}
 }

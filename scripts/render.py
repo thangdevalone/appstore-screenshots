@@ -1580,13 +1580,16 @@ def render_all(cfg, base, langs=None, sizes=None, only=None, quiet=False):
                 except ValueError as error:
                     problems.append(f'[{size_name}] {lang}: {error}')
                     continue
+                finally:
+                    for source, _, _ in pending:
+                        source.close()
                 for j, sc in enumerate(active):
                     save_image(panorama.crop((j*W, 0, (j+1)*W, H)), sc['id'])
                 del panorama
             if previews:  # ảnh xem nhanh cả bộ, từng cỡ
                 th = 900
                 thumbs = [im.resize((round(im.width * th / im.height), th), Image.LANCZOS) for im in previews]
-                gap = 0 if panoramic else 20
+                gap = 0 if panoramic and not cfg.get('previewGaps') else 20
                 sheet = Image.new('RGB', (sum(t.width for t in thumbs) + 40 + gap * (len(thumbs)-1), th + 40), (240, 240, 244))
                 x = 20
                 for t in thumbs:

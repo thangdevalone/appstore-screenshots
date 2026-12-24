@@ -4,17 +4,9 @@
 
 Dựng ảnh dọc cho App Store và Google Play từ ảnh chụp thật của ứng dụng. Chế độ auto chọn bố cục và nền theo nội dung, màu và độ chi tiết của app. Renderer chạy cục bộ bằng Pillow và NumPy.
 
-## 36 vật thể đất sét mờ và 20 cụm minh họa 3D
+**30 bố cục · 56 PNG trong suốt · Xuất từng ảnh theo ngôn ngữ và thiết bị**
 
-![Thư viện minh họa 3D và vật thể mờ](docs/props.png)
-
-Thư viện gồm PNG nền trong suốt do AI tạo, chia thành 11 nhóm. Chạy `python scripts/props.py --export out/png` để tách từng món, thêm `--family scene` để chỉ lấy 20 cụm theo ngành. Xem [danh mục](assets/props/catalog.json).
-
-Với `spread`, đặt `"industry": "shopping"` ở cấp cấu hình để chọn `market.shopping` cho ảnh đầu. Các bố cục khác cần thêm `"asset": "auto"`. Đổi hình riêng cho từng màn bằng `"asset": "studio.education"` hoặc tắt bằng `"asset": false`. Tên ngành là phần sau dấu chấm. Khi đã chọn ngành, các màn sau chỉ có hình nếu chỉ định riêng.
-
-## Nhập nét vẽ riêng
-
-Chạy `"$PY" scripts/import_lines.py /path/to/Lines.svg` sau bước cài đặt. Hỗ trợ SVG phẳng với các path tuyệt đối M và C, không có transform. Trình nhập nhóm các đường gần nhau, dùng `--gap 45` để điều chỉnh khoảng cách. Xem `assets/local-lines/preview.png` rồi đặt `"line": "line-01"` cùng cấp với id của màn trong spread thường. Dùng một nét dẫn mắt khi cần. Để điều chỉnh riêng ở bố cục thường, dùng `style.decor` với `{"type":"line","name":"line-01","color":"#204770","x":0.85,"y":0.32,"size":0.18}`. Các nét do bạn nhập chỉ lưu trên máy và không được đóng gói.
+[Thử mẫu 5 ảnh](examples/duet.example.json) · [Xem thư viện hình](docs/props.png) · [Hướng dẫn cho agent](SKILL.md)
 
 ## Dùng với agent
 
@@ -54,6 +46,45 @@ cp -n examples/screens.example.json screens.json
 
 Xem `out/preview-vi-6.9.png` và các PNG trong `out/vi/6.9/`. Dùng thư mục đầu ra riêng khi đổi bộ ảnh. Xem [hướng dẫn](SKILL.md) để chụp, đổi thiết bị và ngôn ngữ.
 
+## Dựng 5 ảnh từ 3 màn hình
+
+Dùng [mẫu duet](examples/duet.example.json) khi muốn hai điện thoại lớn trải qua các cặp ảnh 1–2 và 4–5. Tấm 3 dành cho một tính năng riêng. Đặt ba ảnh chụp iPhone dọc vào `shots/iphone/vi/` với tên `home.png`, `photo.png` và `map.png`. Từ thư mục gốc, chạy các lệnh sau.
+
+```bash
+PY=$(bash scripts/setup.sh)
+cp -n examples/duet.example.json duet.json
+"$PY" scripts/render.py duet.json
+```
+
+Đổi chữ và màu theo app. Giữ 5 mục trong `screens`. Mục 1 và 2 cùng dùng ảnh đầu, mục 4 và 5 cùng dùng ảnh cuối. Renderer lấy giao diện từ mục 1, 3 và 5. Nếu cần 5 màn hình khác nhau, chọn `upright` và đặt 5 đường dẫn riêng.
+
+Xem `out-duet/preview-vi-6.9.png` và từng ảnh trong `out-duet/vi/6.9/`. Kiểm tra đường cắt qua chữ, khuôn mặt và nút quan trọng. Chỉ tải lên 5 PNG riêng theo thứ tự 01–05.
+
+## Chọn bố cục nối ảnh
+
+Đặt `"style": "spread"` rồi chọn `styleOverrides.spread.variant`. Bật `"previewGaps": true` ở cấp ngoài cùng để xem khoảng cách khi cuộn. Khe này chỉ xuất hiện trong bản xem trước. Chế độ nối ảnh áp dụng cho điện thoại có chiều cao từ 2,12 lần chiều rộng. Máy tính bảng và ảnh thấp hơn dùng bố cục riêng từng tấm.
+
+| Biến thể | Cách đặt điện thoại |
+|---|---|
+| `upright` | Cùng đứng thẳng, tiêu đề ở trên, lề đều |
+| `parallel` | Cùng nghiêng, viền tràn nhẹ qua mép |
+| `split` | Tâm mỗi máy nằm trên đường cắt, máy cuối thu nhỏ |
+| `bridge` | Máy nghiêng và máy đứng đi theo cặp |
+| `skyline` | Bố cục theo cặp với nền toàn cảnh |
+| `duet` | Ba máy trên đúng năm tấm, tiêu đề giữa nằm dưới |
+
+## 36 vật thể đất sét mờ và 20 cụm minh họa 3D
+
+![Thư viện minh họa 3D và vật thể mờ](docs/props.png)
+
+Thư viện gồm PNG nền trong suốt do AI tạo, chia thành 11 nhóm. Chạy `"$PY" scripts/props.py --export out/png` để tách từng món, thêm `--family scene` để chỉ lấy 20 cụm theo ngành. Xem [danh mục](assets/props/catalog.json).
+
+Với `spread`, đặt `"industry": "shopping"` ở cấp cấu hình để chọn `market.shopping` cho ảnh đầu. Các bố cục khác cần thêm `"asset": "auto"`. Đổi hình riêng cho từng màn bằng `"asset": "studio.education"` hoặc tắt bằng `"asset": false`. Tên ngành là phần sau dấu chấm. Khi đã chọn ngành, các màn sau chỉ có hình nếu chỉ định riêng.
+
+## Nhập nét vẽ riêng
+
+Chạy `"$PY" scripts/import_lines.py /path/to/Lines.svg` sau bước cài đặt. Hỗ trợ SVG phẳng với các path tuyệt đối M và C, không có transform. Trình nhập nhóm các đường gần nhau, dùng `--gap 45` để điều chỉnh khoảng cách. Xem `assets/local-lines/preview.png` rồi đặt `"line": "line-01"` cùng cấp với id của màn trong spread thường. Dùng một nét dẫn mắt khi cần. Để điều chỉnh riêng ở bố cục thường, dùng `style.decor` với `{"type":"line","name":"line-01","color":"#204770","x":0.85,"y":0.32,"size":0.18}`. Các nét do bạn nhập chỉ lưu trên máy và không được đóng gói.
+
 ## Chọn vật thể cho từng màn
 
 Mở [mẫu dùng asset](examples/assets.example.json). Dùng `"asset": "clay.wallet"` cùng cấp với id của màn hiển thị ví. Với `spread`, nếu bỏ trường này, skill chọn vật thể mờ từ bộ clay theo chủ đề trên các tấm thứ 1, 3, 5… Mặc định không thêm mũi tên và chấm trang trí. Dùng `"asset": false` để tắt chọn từ thư viện. Với bố cục thường, có thể đặt chính xác vị trí bằng `style.decor`, ví dụ `[{"type":"asset","name":"trip.camera","x":0.09,"y":0.52,"size":0.15}]`.
@@ -80,7 +111,7 @@ Khi bỏ `style` hoặc đặt `auto`, renderer phân loại bằng từ khoá t
 
 ## Ảnh nối tiếp
 
-Dùng [cấu hình spread](examples/spread.example.json) để dựng toàn bộ dãy điện thoại dọc trên một nền liên tục, rồi cắt thành từng PNG theo kích thước store. Giữ đúng thứ tự trong `screens` khi tải lên. Cả bộ dùng màu từ `styleOverrides.spread`. Chọn `sticker` là `chat` hoặc `heart`. Muốn bật thêm mũi tên và hình nổi tự vẽ, đặt `styleOverrides.spread.ornaments` thành `true`. Xem [hướng dẫn](SKILL.md) về cỡ hỗ trợ và cách kiểm tra đường nối.
+Dùng [cấu hình spread](examples/spread.example.json) để dựng toàn bộ dãy điện thoại dọc trên một nền liên tục, rồi cắt thành từng PNG theo kích thước store. Dùng `styleOverrides.spread.variant = "upright"` để căn thẳng cả dãy với lề rộng và tiêu đề cùng phía trên. Đặt `styleOverrides.spread.variant` thành `bridge` để máy đầu mỗi cặp nghiêng qua đường cắt, máy kế và máy lẻ cuối đứng thẳng. Giữ đúng thứ tự trong `screens` khi tải lên. Cả bộ dùng màu từ `styleOverrides.spread`. Chọn `sticker` là `chat` hoặc `heart`. Muốn bật thêm mũi tên và hình nổi tự vẽ, đặt `styleOverrides.spread.ornaments` thành `true`. Xem [hướng dẫn](SKILL.md) về cỡ hỗ trợ và cách kiểm tra đường nối.
 
 ### Ảnh nền và vật thể riêng
 

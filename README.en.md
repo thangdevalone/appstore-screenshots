@@ -4,7 +4,7 @@
 
 Create portrait App Store and Google Play marketing images from **real app screenshots**. Run locally with Python or install as an agent skill. The renderer includes 30 layouts, 56 transparent PNG assets and a panorama mode that exports individual RGB PNG files. No API keys are needed to render.
 
-![36 clay objects and 20 industry scenes](docs/props.png)
+[Five-panel example](examples/duet.example.json) · [Browse assets](docs/props.png)
 
 ## Install
 
@@ -40,10 +40,33 @@ Place two portrait captures in `shots/iphone/vi/01-home.png` and `shots/iphone/v
 
 For the unmodified example, review `out-assets/preview-vi-6.9.png`. The separate iPhone images are in `out-assets/vi/6.9/`. Upload individual PNGs in screen order. Keep the preview outside the upload. If a caption is too tall, shorten it. If a shot is rejected, check the device and aspect ratio. Use a new output folder when changing the set.
 
+## Three captures across five panels
+
+Use [duet](examples/duet.example.json) for two shared phones on panels 1–2 and 4–5, with a third phone above the caption on panel 3. Put portrait captures named `home.png`, `photo.png` and `map.png` in `shots/iphone/vi/`. From the repository root, run the following commands.
+
+```bash
+PY=$(bash scripts/setup.sh)
+cp -n examples/duet.example.json duet.json
+"$PY" scripts/render.py duet.json
+```
+
+Keep five screen entries. Entries 1 and 2 share the first file, entries 4 and 5 share the last. The renderer draws captures from entries 1, 3 and 5. Edit captions and colours to match your app. Review `out-duet/preview-vi-6.9.png` and each file under `out-duet/vi/6.9/` for cuts through faces, controls or text. Top-level `"previewGaps": true` adds spacing only to the preview.
+
+| Spread variant | Composition |
+|---|---|
+| `upright` | Aligned phones with generous margins |
+| `parallel` | Same tilt with slight edge spill |
+| `split` | Phones centred on cuts with a smaller closing device |
+| `bridge` | A tilted phone followed by an upright one |
+| `skyline` | Paired phones over a panoramic backdrop |
+| `duet` | Exactly five panels sharing three captures |
+
+![36 clay objects and 20 industry scenes](docs/props.png)
+
 ## Design controls
 
 - Use `"style": "auto"` for topic and colour heuristics. Provide an English or Vietnamese topic, e.g. `voice`, `finance` or `travel`. Set `brand.primary` and `brand.secondary` to actual theme colours for reliable branding.
-- Use `spread` for a continuous canvas on tall phones. At aspect ratios below 2.12 and on tablets it uses a conventional layout. Set `styleOverrides.spread.variant` to `skyline` for oversized tilted devices. Optional `styleOverrides.spread.backdrop` takes a local panorama path.
+- Use `spread` for a continuous canvas on tall phones. At aspect ratios below 2.12 and on tablets it uses a conventional layout. Set `styleOverrides.spread.variant` to `upright` for aligned phones with generous margins, `bridge` for paired panels or `skyline` for pairs with a scenic background. The first phone crosses the seam, the second stays upright. Standalone devices are upright by default. Optional `styleOverrides.spread.backdrop` takes a local panorama path.
 - Set `asset` on a screen, e.g. `"asset": "clay.wallet"`. Spread uses matte clay assets when the topic matches, on alternate panels only. Extra ornaments are off by default. Use `"asset": false` to disable library selection. For custom placement in a conventional layout, use a decor item such as `{"type":"asset","name":"trip.camera","x":0.09,"y":0.52,"size":0.15}`.
 - Run `python scripts/props.py --export out/png` to export individual transparent PNGs. Add `--family scene` for the 20 industry illustrations or `--family clay` for 36 matte objects. These AI-generated cutouts are indexed in [the catalog](assets/props/catalog.json).
 - In spread mode, set top-level `"industry": "shopping"` to place `market.shopping` on the first panel only. Other layouts also require `"asset": "auto"`. Use the part after the dot of any scene name as the industry. Per-screen `asset` overrides this choice. Use real screenshots for the interface.

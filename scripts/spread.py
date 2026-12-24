@@ -58,6 +58,8 @@ def arrow(canvas, x, y, unit, color, reverse):
 def compose(api, entries, size, device, base='.'):
     w, h = size
     count = len(entries)
+    if entries[0][2]["spread"].get("variant") == "duet":
+        return duet(api, entries, size, device)
     if entries[0][2]["spread"].get("variant") == "skyline":
         return skyline(api, entries, size, device, base)
     art = entries[0][2]['spread']
@@ -69,7 +71,9 @@ def compose(api, entries, size, device, base='.'):
     if art.get('ornaments'):
         d.line([(x, y+int(w*.205)) for x,y in path], art['ribbon'], width=int(w*.012))
     for i, (shot, text, style) in enumerate(entries):
-        low = i % 2
+        top_aligned = art.get('variant') in ('upright','parallel','split')
+        split = art.get('variant') == 'split' and count > 1
+        low = not top_aligned and i % 2
         page = Image.new('RGBA', size)
         head = text['headline']
         sub = text.get('sub', '')
@@ -84,13 +88,19 @@ def compose(api, entries, size, device, base='.'):
             api.draw_text(page, sub, style, w, end+.038*w, 'sub')
         canvas.alpha_composite(page, (i*w, 0))
         mark = style['spread'].get('line')
-        if mark:
+        if mark and not top_aligned:
             spec = {'type':'line','name':mark,'size':.18,'color':art['ink'],
                     'x':.15 if low else .82,'y':1-.58*w/h if low else .58*w/h,
                     'angle':35 if low else -35}
             layer = Image.new('RGBA',size)
             api.draw_decor(layer,[spec],unit=w)
             canvas.alpha_composite(layer,(i*w,0))
+        if split and i == 0:
+            if style['spread'].get('asset'):
+                floating(api,canvas,props.load(style['spread']['asset'],round(.32*w)),.27*w,1.60*w,13,w)
+            continue
+        if top_aligned and page.getchannel('A').crop((round(.69*w),0,w,round(.33*w))).getbbox():
+            continue
         asset = style['spread'].get('asset')
         if asset:
             item = props.load(asset,round(.164*w))
@@ -103,24 +113,70 @@ def compose(api, entries, size, device, base='.'):
                 icon = api.render_icon(glyph, round(.099*w), '#ffffff')
                 api.over(item, icon, (item.width-icon.width)/2, item.height*.43-icon.height/2)
         cx, cy = (i+(.83 if low else .16))*w, h-.615*w if low else .615*w
+        if top_aligned:
+            cx,cy = (i+.82)*w,.205*w
         floating(api,canvas,item,cx,cy,12 if low else -10,w)
         if art.get('ornaments'):
             arrow(canvas, (i+(.08 if low else .72))*w, h-.49*w if low else .50*w, .135*w, art['ink'], bool(low))
+    place_series(api, canvas, entries, size, device, art.get('variant') == 'bridge')
+    return canvas.convert('RGB')
+
+
+def place_series(api, canvas, entries, size, device, paired):
+    w,h = size
+    count = len(entries)
     for i, (shot, text, style) in enumerate(entries):
         low = i % 2
         dev = style['device']
-        # Leave room on both sides of every cut, including the end slides.
-        angle = min(17, max(-17, dev.get('angle', 12)))
-        sw = min(.636*w, min(h-.615*w, 1.56*w)/(shot.height/shot.width + .28))
-        phone = api.build_device(shot, round(sw), dev, device)
-        phone = phone.rotate(-angle, Image.BICUBIC, expand=True)
-        factor = min(1, .96*w / phone.width, (h-.64*w) / phone.height)
-        if factor < 1:
-            phone = phone.resize((round(phone.width*factor), round(phone.height*factor)),Image.LANCZOS)
-        x = i*w + (w-phone.width)//2
-        y = h-.605*w-phone.height if low else .605*w
+        variant = entries[0][2]['spread'].get('variant')
+        if variant == 'split' and count > 1:
+            # Four shared cuts plus a smaller closing phone below the same title band.
+            closing = i == count-1
+            sw = min(.53*w if closing else .63*w,1.43*w/(shot.height/shot.width+.06))
+            phone = api.build_device(shot,round(sw),dev,device)
+            phone = phone.rotate(24,Image.BICUBIC,expand=True)
+            cx = (i+(.735 if closing else 1))*w
+            cy = (1.19 if closing else 1.37)*w
+            api.place_device(canvas,phone,cx-phone.width/2,cy-phone.height/2,dev)
+            continue
+        if variant == 'parallel' and count > 1:
+            # Rotate on the wide canvas, preserving the same pitch across all cuts.
+            sw = min(.69*w, 1.56*w/(shot.height/shot.width+.06))
+            phone = api.build_device(shot,round(sw),dev,device)
+            phone = phone.rotate(-19,Image.BICUBIC,expand=True)
+            x = (i+.5)*w-phone.width/2
+            y = .575*w-phone.getchannel('A').getbbox()[1]
+            api.place_device(canvas,phone,x,y,dev)
+            continue
+        if variant in ('upright','parallel','split'):
+            sw = min(.65*w, (h-.72*w)/(shot.height/shot.width+.07))
+            phone = api.build_device(shot, round(sw), dev, device)
+            api.place_device(canvas,phone,(i+.5)*w-phone.width/2,.59*w,dev)
+            continue
+        # Work in pairs. The lead phone crosses the seam, its partner
+        # reserves space for that edge. An unpaired last phone stays upright.
+        lead = paired and not low and i+1 < count
+        if lead:
+            sw = min(.76*w, (h-.49*w)/(shot.height/shot.width+.04))
+            phone = api.build_device(shot, round(sw), dev, device)
+            phone = phone.rotate(-15, Image.BICUBIC, expand=True)
+            left,top,right,_ = phone.getchannel('A').getbbox()
+            # Bound the visible silhouette, excluding transparent rotation padding.
+            if right-left > 1.15*w:
+                scale = 1.15*w/(right-left)
+                phone = phone.resize((round(phone.width*scale),round(phone.height*scale)), Image.LANCZOS)
+                left,top,right,_ = phone.getchannel('A').getbbox()
+            x = (i+1.17)*w-right
+            y = .54*w-top
+        else:
+            partner = paired and low
+            margin = .73 if (style['spread'].get('asset') or style['spread'].get('line') or
+                             style['spread'].get('ornaments')) else .53
+            sw = min((.695 if partner else .78)*w, (h-(margin+.04)*w)/(shot.height/shot.width+.06))
+            phone = api.build_device(shot, round(sw), dev, device)
+            x = (i+(.59 if partner else .5))*w-phone.width/2
+            y = h-margin*w-phone.height if low else margin*w
         api.place_device(canvas, phone, x, y, dev)
-    return canvas.convert('RGB')
 
 
 def floating(api, canvas, image, cx, cy, angle, width):
@@ -189,19 +245,10 @@ def skyline(api, entries, size, device, base):
         if sub:
             api.draw_text(page,sub,style,w,end+.028*w,'sub')
         canvas.alpha_composite(page,(j*w,0))
-    # Tilt, apparent width, horizontal centre. Each screen keeps its own text area.
-    positions = [(18,.78,.53),(10,.70,.57),(-6,.77,.50),(-9,.697,.49),(6,.79,.5)]
-    for j,(shot,text,style) in enumerate(entries):
-        tilt,scale,center = positions[j if j < 5 else (3 if j%2 else 4)]
-        sw = min(scale*w, (h-.28*w)/(shot.height/shot.width+.08))
-        phone = api.build_device(shot,round(sw),style['device'],device)
-        phone = phone.rotate(tilt,Image.BICUBIC,expand=True)
-        x = (j+center)*w-phone.width/2
-        y = h-.57*w-phone.height if j%2 else .57*w
-        api.place_device(canvas,phone,x,y,style['device'])
+    place_series(api, canvas, entries, size, device, True)
     for j,(_,text,style) in enumerate(entries):
         u = j%5 if j < 5 else 3 if j%2 else 4
-        x,y = [(.125,2.0),(.902,.215),(.105,.63),(.868,1.55),(.899,.595)][u]
+        x,y = (.82,h/w-.61) if j%2 else (.15,.61)
         cx,cy = (j+x)*w,y*w
         prop = style['spread'].get('prop')
         if prop:
@@ -227,7 +274,43 @@ def skyline(api, entries, size, device, base):
             if glyph:
                 sym = api.render_icon(glyph,round(.087*w),'#ffffff')
                 api.over(item,sym,(item.width-sym.width)/2,item.height*.43-sym.height/2)
+        if top_aligned:
+            cx,cy = (i+.82)*w,.205*w
         floating(api,canvas,item,cx,cy,12 if u%2==0 else -13,w)
         for k,(dx,dy,r) in enumerate([(-.066,-.12,.024),(.058,.087,.019),(.051,-.106,.014)]):
             api.draw_decor(canvas,[dict(type='sphere',x=(cx+dx*w)/(n*w),y=(cy+dy*w)/h,r=r,color=['#ffbc3d','#24d3b5','#ffffff'][k])],unit=w)
+    return canvas.convert('RGB')
+
+
+def duet(api, entries, size, device):
+    """Three real captures on five panels. Panels two and four continue their neighbours."""
+    if len(entries) != 5:
+        raise ValueError('duet requires exactly five panels')
+    w, h = size
+    canvas = Image.new('RGBA', (5*w, h), entries[0][2]['spread']['paper'])
+    for i, (_, text, style) in enumerate(entries):
+        page = Image.new('RGBA', size)
+        top = (.115, .125, 1.565, .125, .115)[i] * w
+        end = api.draw_text(page, text['headline'], style, w, top, 'headline')
+        if text.get('sub'):
+            api.draw_text(page, text['sub'], style, w, end+.048*w, 'sub')
+        bounds = page.getchannel('A').getbbox()
+        limit = (.49, .56, h/w-.055, .56, .49)[i]
+        if bounds and bounds[3] > limit*w:
+            raise ValueError(f'duet: shorten text on panel {i+1}')
+        canvas.alpha_composite(page, (i*w, 0))
+
+    for i, x, y, scale, angle in ((0,1.028,1.605,.91,26), (2,2.51,.55,.748,-13),
+                                  (4,3.98,1.63,.91,-26)):
+        shot, _, style = entries[i]
+        dev = style['device']
+        width = min(scale*w, scale*w*2.18*shot.width/shot.height)
+        phone = api.build_device(shot, round(width), dev, device)
+        phone = phone.rotate(angle, Image.BICUBIC, expand=True)
+        api.place_device(canvas, phone, x*w-phone.width/2, y*w-phone.height/2, dev)
+    for i, x, y, scale, angle in ((0,.225,1.68,.345,12), (1,1.53,.825,.40,-10),
+                                  (3,3.46,.945,.47,6), (4,4.785,1.67,.33,-15)):
+        asset = entries[i][2]['spread'].get('asset')
+        if asset:
+            floating(api, canvas, props.load(asset,round(scale*w)), x*w, y*w, angle, w)
     return canvas.convert('RGB')

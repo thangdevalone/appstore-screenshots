@@ -8,7 +8,7 @@ NAME = 'appstore-screenshots'
 MANIFEST = {
     '$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
     'name': NAME,
-    'version': '1.1.0',
+    'version': '1.2.0',
     'description': 'Design localized App Store and Google Play screenshots from real app captures.'
 }
 
@@ -18,7 +18,7 @@ def main():
     dist.mkdir(exist_ok=True)
     files = ['README.md', 'SKILL.md', '.gitignore', 'requirements.txt', 'requirements-import.txt',
              'examples/screens.example.json', 'examples/spread.example.json',
-             'examples/assets.example.json', 'docs/props.png', 'README.en.md',
+             'examples/duet.example.json', 'examples/assets.example.json', 'docs/props.png', 'README.en.md',
              'assets/props/catalog.json','assets/icons/LICENSE-lucide.txt', 'assets/icons/lucide.ttf', 'assets/icons/codepoints.json']
     files += ['scripts/' + name for name in (
         'props.py', 'import_lines.py', 'adapt.py', 'custom_frame.py', 'gallery.py', 'import_templates.py', 'patterns.py',

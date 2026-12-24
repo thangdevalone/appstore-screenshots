@@ -1,0 +1,122 @@
+{
+  "style": "spread",
+  "adaptive": false,
+  "previewGaps": true,
+  "asset": false,
+  "sizes": [
+    "6.9"
+  ],
+  "langs": [
+    "vi"
+  ],
+  "out": "out-duet",
+  "screens": [
+    {
+      "id": "01-home",
+      "shot": "shots/{device}/{lang}/home.png",
+      "text": {
+        "vi": {
+          "headline": "Ngày mình\nyêu nhau",
+          "sub": ""
+        }
+      },
+      "asset": "clay.heart",
+      "style": {
+        "text": {
+          "size": 0.145,
+          "align": "left"
+        }
+      }
+    },
+    {
+      "id": "02-days",
+      "shot": "shots/{device}/{lang}/home.png",
+      "text": {
+        "vi": {
+          "headline": "Bao lâu rồi?",
+          "sub": "Đếm từng ngày bên nhau."
+        }
+      },
+      "asset": "work.calendar",
+      "style": {
+        "text": {
+          "size": 0.133,
+          "align": "center"
+        }
+      }
+    },
+    {
+      "id": "03-photo",
+      "shot": "shots/{device}/{lang}/photo.png",
+      "text": {
+        "vi": {
+          "headline": "Một tấm ảnh,\nmột lời nhớ",
+          "sub": "Gửi ảnh kèm lời nhắn."
+        }
+      },
+      "asset": false,
+      "style": {
+        "text": {
+          "size": 0.124,
+          "align": "center"
+        }
+      }
+    },
+    {
+      "id": "04-travel",
+      "shot": "shots/{device}/{lang}/map.png",
+      "text": {
+        "vi": {
+          "headline": "Đi cùng\nnhau",
+          "sub": "Xem lại từng chuyến đi."
+        }
+      },
+      "asset": "city.travel",
+      "style": {
+        "text": {
+          "size": 0.12,
+          "align": "center"
+        }
+      }
+    },
+    {
+      "id": "05-map",
+      "shot": "shots/{device}/{lang}/map.png",
+      "text": {
+        "vi": {
+          "headline": "Những nơi\nđã đến",
+          "sub": ""
+        }
+      },
+      "asset": "clay.pin",
+      "style": {
+        "text": {
+          "size": 0.145,
+          "align": "left"
+        }
+      }
+    }
+  ],
+  "styleOverrides": {
+    "spread": {
+      "variant": "duet",
+      "paper": "#ffd6cd"
+    },
+    "device": {
+      "color": "#962f46",
+      "edge": "#bf5765",
+      "shadow": 0.11
+    },
+    "text": {
+      "font": "rounded",
+      "weight": 900,
+      "color": "#48162d",
+      "accent": "#48162d",
+      "subColor": "#71384a",
+      "width": 0.84,
+      "align": "center",
+      "lineHeight": 1.01,
+      "subSize": 0.049
+    }
+  }
+}
