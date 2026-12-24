@@ -1,0 +1,33 @@
+{
+  "name": "bold",
+  "description": "Một màu rực, điện thoại nghiêng, chữ to sát trái. Gây chú ý, hợp app tiêu dùng, thể thao.",
+  "layout": "tilt",
+  "background": {
+    "type": "solid",
+    "color": "#2f5bff"
+  },
+  "text": {
+    "color": "#ffffff",
+    "accent": "#c6ff3d",
+    "subColor": "#ffffffd0",
+    "align": "left",
+    "size": 0.12,
+    "subSize": 0.04,
+    "weight": 700,
+    "subWeight": 500,
+    "width": 0.86,
+    "top": 0.07,
+    "font": "din",
+    "uppercase": true,
+    "lineHeight": 0.95,
+    "subFont": "condensed"
+  },
+  "device": {
+    "frame": "iphone",
+    "color": "#121216",
+    "edge": "#4a4a52",
+    "width": 0.76,
+    "angle": -9,
+    "shadow": 0.45
+  }
+}

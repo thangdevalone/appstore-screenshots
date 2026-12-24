@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+out/
+.DS_Store
+assets/templates/*/check-*.jpg
+assets/templates/
+assets/shapes/
+assets/lines/
+shots/
+dist/
+screens.json

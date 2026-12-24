@@ -1,0 +1,22 @@
+{
+  "style": "spread",
+  "brand": {"primary": "#1e3a5f", "secondary": "#ff9030"},
+  "sizes": ["6.9"],
+  "langs": ["vi"],
+  "shots": "shots/{device}/{lang}/{id}.png",
+  "out": "out-assets",
+  "screens": [
+    {
+      "id": "01-home",
+      "topic": "voice",
+      "asset": "clay.headphones",
+      "text": {"vi": {"headline": "Nghe mẫu,\n*nói theo*", "sub": "Chọn tốc độ nghe phù hợp."}}
+    },
+    {
+      "id": "02-reminder",
+      "topic": "calendar",
+      "asset": false,
+      "text": {"vi": {"headline": "Lên lịch\n*luyện nói*", "sub": "Chọn giờ nhắc mỗi ngày."}}
+    }
+  ]
+}

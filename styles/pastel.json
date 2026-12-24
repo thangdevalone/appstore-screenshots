@@ -1,0 +1,60 @@
+{
+  "name": "pastel",
+  "description": "Nền sáng với đốm pastel mềm chạy liền mạch. Hợp app dễ thương, sức khoẻ, gia đình, cặp đôi.",
+  "layout": "bottom",
+  "background": {
+    "type": "blobs",
+    "span": true,
+    "base": "#fff7fb",
+    "blobs": [
+      {
+        "x": 0.05,
+        "y": 0.15,
+        "r": 0.55,
+        "color": "#ffc6dd"
+      },
+      {
+        "x": 0.35,
+        "y": 0.8,
+        "r": 0.6,
+        "color": "#cae9d7"
+      },
+      {
+        "x": 0.6,
+        "y": 0.1,
+        "r": 0.5,
+        "color": "#ffe0c2"
+      },
+      {
+        "x": 0.9,
+        "y": 0.7,
+        "r": 0.6,
+        "color": "#c8ecff"
+      }
+    ]
+  },
+  "text": {
+    "color": "#28241d",
+    "accent": "#bb4734",
+    "subColor": "#574f43",
+    "align": "center",
+    "size": 0.086,
+    "subSize": 0.039,
+    "weight": 700,
+    "subWeight": 500,
+    "width": 0.86,
+    "top": 0.07,
+    "font": "rounded",
+    "accentFont": "hand",
+    "accentWeight": 700,
+    "accentScale": 1.1,
+    "subFont": "rounded"
+  },
+  "device": {
+    "frame": "iphone",
+    "color": "#1b1b1f",
+    "edge": "#9a9aa2",
+    "width": 0.8,
+    "shadow": 0.25
+  }
+}

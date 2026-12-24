@@ -1,0 +1,37 @@
+{
+  "name": "ripple",
+  "description": "Sức khoẻ, nhắc uống nước, thời tiết",
+  "layout": "bottom",
+  "background": {
+    "type": "pattern",
+    "motif": "ripple",
+    "colors": [
+      "#e6f8ff",
+      "#9cdce7",
+      "#3594bf"
+    ]
+  },
+  "text": {
+    "font": "rounded",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#0e344c",
+    "accent": "#005e80",
+    "subColor": "#0e344c",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "left",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans"
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": 9,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

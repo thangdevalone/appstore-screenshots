@@ -1,0 +1,141 @@
+{
+  "clay": {
+    "items": [
+      "headphones",
+      "book",
+      "wallet",
+      "heart",
+      "spark",
+      "pin"
+    ],
+    "boxes": [
+      [
+        0,
+        0,
+        512,
+        544
+      ],
+      [
+        512,
+        0,
+        1024,
+        544
+      ],
+      [
+        1024,
+        0,
+        1536,
+        544
+      ],
+      [
+        0,
+        544,
+        512,
+        1024
+      ],
+      [
+        512,
+        544,
+        1024,
+        1024
+      ],
+      [
+        1024,
+        544,
+        1536,
+        1024
+      ]
+    ]
+  },
+  "mint": {
+    "items": [
+      "wallet",
+      "coins",
+      "chart",
+      "piggy-bank",
+      "calculator",
+      "vault"
+    ]
+  },
+  "coral": {
+    "items": [
+      "heart",
+      "gift",
+      "daisy",
+      "letter",
+      "hearts",
+      "camera"
+    ]
+  },
+  "ice": {
+    "items": [
+      "lock",
+      "cloud",
+      "check",
+      "folder",
+      "clock",
+      "shield"
+    ]
+  },
+  "lemon": {
+    "items": [
+      "bolt",
+      "shoe",
+      "dumbbell",
+      "trophy",
+      "bottle",
+      "flame"
+    ]
+  },
+  "sand": {
+    "items": [
+      "luggage",
+      "compass",
+      "jet",
+      "map",
+      "camera",
+      "island"
+    ]
+  },
+  "tangerine": {
+    "items": [
+      "plane",
+      "pin",
+      "calendar",
+      "headphones",
+      "cards"
+    ],
+    "boxes": [
+      [
+        0,
+        189,
+        454,
+        557
+      ],
+      [
+        490,
+        161,
+        803,
+        576
+      ],
+      [
+        836,
+        160,
+        1258,
+        590
+      ],
+      [
+        1295,
+        128,
+        1691,
+        599
+      ],
+      [
+        1711,
+        161,
+        2172,
+        610
+      ]
+    ]
+  }
+}

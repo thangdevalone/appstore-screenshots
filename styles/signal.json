@@ -1,0 +1,41 @@
+{
+  "name": "signal",
+  "description": "Học nói, ghi âm, podcast",
+  "layout": "center",
+  "background": {
+    "type": "pattern",
+    "motif": "signal",
+    "colors": [
+      "#09231e",
+      "#16876a",
+      "#cbff55"
+    ]
+  },
+  "text": {
+    "font": "expanded",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#ffffff",
+    "accent": "#ceff6a",
+    "subColor": "#ffffff",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "left",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans",
+    "accentStyle": "box",
+    "accentText": "#09231e",
+    "accentBg": "#ceff6a",
+    "accentTilt": -2
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": -10,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "style": "spread",
+  "sizes": [
+    "6.9"
+  ],
+  "langs": [
+    "vi"
+  ],
+  "shots": "shots/{device}/{lang}/{id}.png",
+  "styleOverrides": {
+    "background": {
+      "color": "#fff1de"
+    },
+    "spread": {
+      "paper": "#fff1de",
+      "ribbon": "#ffc8ad",
+      "ink": "#b92b37",
+      "sticker": "heart",
+      "stickerColor": "#ff3148"
+    },
+    "text": {
+      "font": "rounded",
+      "color": "#45201f",
+      "accent": "#b52539",
+      "accentFont": "serif-italic",
+      "accentWeight": 680,
+      "subColor": "#743b32"
+    }
+  },
+  "screens": [
+    {
+      "id": "01-dates",
+      "text": {
+        "vi": {
+          "headline": "Còn mấy ngày\n*đến hẹn?*",
+          "sub": "Đếm ngược đến ngày kỷ niệm."
+        }
+      }
+    },
+    {
+      "id": "02-photo",
+      "text": {
+        "vi": {
+          "headline": "Một tấm ảnh,\n*một lời nhắn.*",
+          "sub": "Gửi nhau chút nhớ giữa ngày."
+        }
+      }
+    }
+  ],
+  "out": "out-spread"
+}

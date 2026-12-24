@@ -1,0 +1,35 @@
+{
+  "name": "mono",
+  "description": "Đen tuyền, điện thoại tràn mép trên, chữ ở dưới. Sang, tối giản; hợp app cao cấp, nhiếp ảnh.",
+  "layout": "top",
+  "background": {
+    "type": "linear",
+    "angle": 180,
+    "colors": [
+      "#1b1b1f",
+      "#000000"
+    ]
+  },
+  "text": {
+    "color": "#ffffff",
+    "accent": "#b9b9c2",
+    "subColor": "#a0a0aa",
+    "align": "center",
+    "size": 0.08,
+    "subSize": 0.032,
+    "weight": 500,
+    "subWeight": 400,
+    "width": 0.84,
+    "font": "mono",
+    "accentWeight": 800,
+    "subFont": "mono"
+  },
+  "device": {
+    "frame": "iphone",
+    "color": "#0e0e10",
+    "edge": "#3c3c44",
+    "width": 0.8,
+    "bottom": 0.68,
+    "shadow": 0.0
+  }
+}

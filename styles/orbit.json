@@ -1,0 +1,37 @@
+{
+  "name": "orbit",
+  "description": "Đồng bộ, theo dõi thiết bị, kết nối",
+  "layout": "center",
+  "background": {
+    "type": "pattern",
+    "motif": "orbit",
+    "colors": [
+      "#061831",
+      "#245681",
+      "#58dec6"
+    ]
+  },
+  "text": {
+    "font": "sans",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#f1faff",
+    "accent": "#71e6db",
+    "subColor": "#f1faff",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "center",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans"
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": 9,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

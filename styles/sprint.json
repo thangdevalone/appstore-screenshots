@@ -1,0 +1,38 @@
+{
+  "name": "sprint",
+  "description": "Chạy bộ, đua xe và mục tiêu",
+  "layout": "tilt",
+  "background": {
+    "type": "pattern",
+    "motif": "sprint",
+    "colors": [
+      "#181c21",
+      "#ff4a23",
+      "#ffcfb8"
+    ]
+  },
+  "text": {
+    "font": "condensed",
+    "size": 0.092,
+    "weight": 880,
+    "lineHeight": 1.17,
+    "color": "#ffffff",
+    "accent": "#ff704a",
+    "subColor": "#ffffff",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "left",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans",
+    "uppercase": true
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.71,
+    "shadow": 0.26,
+    "angle": -10,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

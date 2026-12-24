@@ -1,0 +1,37 @@
+{
+  "name": "calendar",
+  "description": "Lịch, nhắc hẹn và đếm ngày",
+  "layout": "bottom",
+  "background": {
+    "type": "pattern",
+    "motif": "calendar",
+    "colors": [
+      "#fff3eb",
+      "#e15a40",
+      "#68271a"
+    ]
+  },
+  "text": {
+    "font": "rounded",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#421e17",
+    "accent": "#b32f17",
+    "subColor": "#421e17",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "center",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans"
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": 9,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

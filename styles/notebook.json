@@ -1,0 +1,38 @@
+{
+  "name": "notebook",
+  "description": "Ghi chú, học tập và viết",
+  "layout": "center",
+  "background": {
+    "type": "pattern",
+    "motif": "notebook",
+    "colors": [
+      "#fffbed",
+      "#aed5da",
+      "#d9785c"
+    ]
+  },
+  "text": {
+    "font": "typewriter",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#282820",
+    "accent": "#974029",
+    "subColor": "#282820",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "left",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans",
+    "underline": "wave"
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": -10,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

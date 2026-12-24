@@ -1,0 +1,76 @@
+{
+  "name": "brand-glass",
+  "brandDefault": {
+    "primary": "#bb4734"
+  },
+  "description": "Chữ trắng căn trái, tấm kính mờ trên nền chuyển màu.",
+  "layoutCycle": [
+    "bottom",
+    "top"
+  ],
+  "background": {
+    "type": "linear",
+    "angle": 150,
+    "colors": [
+      "$primary",
+      "$primaryDark",
+      "$primaryDeep"
+    ]
+  },
+  "decor": [
+    {
+      "type": "ring",
+      "x": 0.94,
+      "y": 0.038,
+      "r": 0.077,
+      "color": "#ffffff60",
+      "alternate": true
+    },
+    {
+      "type": "sphere",
+      "x": 0.035,
+      "y": 0.945,
+      "r": 0.059,
+      "color": "$primaryLight",
+      "alternate": true
+    }
+  ],
+  "text": {
+    "color": "#ffffff",
+    "accent": "#ffffff",
+    "subColor": "#ffffffc7",
+    "align": "left",
+    "size": 0.078,
+    "subSize": 0.036,
+    "weight": 800,
+    "subWeight": 500,
+    "width": 0.84,
+    "iconStyle": "chip",
+    "iconBg": "#ffffff2e",
+    "iconColor": "#ffffff",
+    "featureBg": "#ffffff24",
+    "featureColor": "#ffffff",
+    "featureIconColor": "#ffffff",
+    "underline": "wave",
+    "underlineColor": "#ffffffb3",
+    "iconSize": 0.15,
+    "font": "expanded",
+    "accentFont": "script",
+    "accentWeight": 700,
+    "accentScale": 1.35,
+    "subFont": "sans"
+  },
+  "device": {
+    "frame": "flat",
+    "color": "#ffffff",
+    "border": 0.006,
+    "width": 0.74,
+    "shadow": 0.25,
+    "backplate": {
+      "color": "#ffffff22",
+      "border": "#ffffff45",
+      "pad": 0.03,
+      "radius": 0.1
+    }
+  }
+}

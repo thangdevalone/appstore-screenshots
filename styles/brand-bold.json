@@ -1,0 +1,77 @@
+{
+  "name": "brand-bold",
+  "brandDefault": {
+    "primary": "#bb4734"
+  },
+  "description": "Nền đậm, chữ trắng in hoa, từ nhấn trong ô sáng.",
+  "layoutCycle": [
+    "bottom",
+    "top",
+    "bottom",
+    "tilt",
+    "bottom",
+    "top"
+  ],
+  "background": {
+    "type": "linear",
+    "angle": 165,
+    "colors": [
+      "$primaryLight",
+      "$primary",
+      "$primaryDark"
+    ]
+  },
+  "decor": [
+    {
+      "type": "sphere",
+      "x": 0.94,
+      "y": 0.038,
+      "r": 0.077,
+      "color": "#ffffff60",
+      "alternate": true
+    },
+    {
+      "type": "sphere",
+      "x": 0.035,
+      "y": 0.945,
+      "r": 0.059,
+      "color": "$primaryLight",
+      "alternate": true
+    }
+  ],
+  "text": {
+    "color": "#ffffff",
+    "accentStyle": "box",
+    "accentBg": "#ffffff",
+    "accentText": "$primaryDark",
+    "accentTilt": -2,
+    "subColor": "#ffffffd9",
+    "align": "center",
+    "size": 0.105,
+    "subSize": 0.036,
+    "weight": 850,
+    "subWeight": 600,
+    "width": 0.84,
+    "iconStyle": "chip",
+    "iconBg": "#ffffff2e",
+    "iconColor": "#ffffff",
+    "featureBg": "#ffffff26",
+    "featureColor": "#ffffff",
+    "featureIconColor": "#ffffff",
+    "iconSize": 0.15,
+    "font": "condensed",
+    "uppercase": true,
+    "lineHeight": 1.0,
+    "subFont": "sans",
+    "subTracking": 0.02
+  },
+  "device": {
+    "frame": "auto",
+    "color": "#141417",
+    "edge": "#55555d",
+    "width": 0.8,
+    "shadow": 0.4,
+    "angle": -8,
+    "alternate": true
+  }
+}

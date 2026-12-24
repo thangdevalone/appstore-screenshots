@@ -1,0 +1,38 @@
+{
+  "name": "arcade",
+  "description": "Trò chơi, điểm số và thử thách",
+  "layout": "bottom",
+  "background": {
+    "type": "pattern",
+    "motif": "arcade",
+    "colors": [
+      "#091e26",
+      "#195360",
+      "#47ebbf"
+    ]
+  },
+  "text": {
+    "font": "mono",
+    "size": 0.092,
+    "weight": 880,
+    "lineHeight": 1.17,
+    "color": "#ffffff",
+    "accent": "#ffd45c",
+    "subColor": "#ffffff",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "left",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans",
+    "uppercase": true
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": 9,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "trail",
+  "description": "Bản đồ, đi bộ và khám phá",
+  "layout": "tilt",
+  "background": {
+    "type": "pattern",
+    "motif": "trail",
+    "colors": [
+      "#e7ead6",
+      "#8aae89",
+      "#417957"
+    ]
+  },
+  "text": {
+    "font": "serif",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#152e20",
+    "accent": "#285d34",
+    "subColor": "#152e20",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "left",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans"
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.71,
+    "shadow": 0.26,
+    "angle": -10,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

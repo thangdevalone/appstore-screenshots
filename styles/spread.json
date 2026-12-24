@@ -1,0 +1,17 @@
+{
+  "name": "spread",
+  "description": "Dãy ảnh dọc nối liền với máy nghiêng và điểm nhấn tuỳ chọn.",
+  "layout": "center",
+  "background": {"type": "solid", "color": "#103b35"},
+  "spread": {
+    "paper": "#103b35", "ribbon": "#1b584d", "ink": "#e4fa91",
+    "sticker": "chat", "stickerColor": "#ff792e"
+  },
+  "text": {
+    "font": "sans", "size": 0.111, "weight": 820, "lineHeight": 1.16,
+    "color": "#ffffff", "accent": "#e4fa91", "width": 0.84,
+    "subColor": "#e5f4ed", "subWeight": 500, "subSize": 0.039,
+    "align": "left", "maxLines": 2, "subMaxLines": 2
+  },
+  "device": {"frame": "auto", "width": 0.74, "angle": 11, "shadow": 0.20, "edge": "#999f9c"}
+}

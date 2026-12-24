@@ -1,0 +1,37 @@
+{
+  "name": "gallery",
+  "description": "Máy ảnh, chỉnh ảnh và bộ sưu tập",
+  "layout": "top",
+  "background": {
+    "type": "pattern",
+    "motif": "gallery",
+    "colors": [
+      "#151b1e",
+      "#f3eddb",
+      "#b2dd60"
+    ]
+  },
+  "text": {
+    "font": "compact",
+    "size": 0.081,
+    "weight": 530,
+    "lineHeight": 1.17,
+    "color": "#f5f6f2",
+    "accent": "#c2ed72",
+    "subColor": "#f5f6f2",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "left",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans"
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": -10,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

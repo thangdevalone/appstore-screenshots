@@ -1,0 +1,11 @@
+{
+  "style": "auto",
+  "sizes": ["6.9"],
+  "langs": ["vi"],
+  "shots": "shots/{device}/{lang}/{id}.png",
+  "out": "out",
+  "screens": [
+    {"id": "01-home", "topic": "calendar", "text": {"vi": {"headline": "Xem lịch *hôm nay*"}}},
+    {"id": "02-reminder", "topic": "reminder", "text": {"vi": {"headline": "Đặt *giờ nhắc*"}}}
+  ]
+}

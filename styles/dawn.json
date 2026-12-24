@@ -1,0 +1,39 @@
+{
+  "name": "dawn",
+  "description": "Giấc ngủ, thiền và thói quen",
+  "layout": "center",
+  "background": {
+    "type": "pattern",
+    "motif": "dawn",
+    "colors": [
+      "#672315",
+      "#fc8746",
+      "#f5b65a"
+    ]
+  },
+  "text": {
+    "font": "serif",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#fff9ed",
+    "accent": "#ffdd96",
+    "subColor": "#fff9ed",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "center",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans",
+    "accentFont": "serif-italic",
+    "accentWeight": 640
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": -10,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

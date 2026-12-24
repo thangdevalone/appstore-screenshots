@@ -1,0 +1,71 @@
+{
+  "name": "brand-soft",
+  "brandDefault": {
+    "primary": "#bb4734"
+  },
+  "description": "Nền phấn nhạt, chữ đậm và các khối cầu theo màu app.",
+  "layoutCycle": [
+    "bottom",
+    "bottom",
+    "top",
+    "bottom",
+    "center",
+    "bottom"
+  ],
+  "background": {
+    "type": "linear",
+    "angle": 180,
+    "colors": [
+      "$primaryMist",
+      "$primarySoft"
+    ]
+  },
+  "decor": [
+    {
+      "type": "sphere",
+      "x": 0.94,
+      "y": 0.038,
+      "r": 0.077,
+      "color": "$primaryLight",
+      "alternate": true
+    },
+    {
+      "type": "sphere",
+      "x": 0.035,
+      "y": 0.945,
+      "r": 0.059,
+      "color": "$primaryLight",
+      "alternate": true
+    }
+  ],
+  "text": {
+    "color": "$ink",
+    "accent": "$primary",
+    "subColor": "$inkSoft",
+    "align": "center",
+    "size": 0.085,
+    "subSize": 0.036,
+    "weight": 800,
+    "subWeight": 500,
+    "width": 0.84,
+    "iconStyle": "chip",
+    "iconBg": "$primary@16",
+    "iconColor": "$primary",
+    "featureBg": "#ffffffcc",
+    "featureColor": "$ink",
+    "featureIconColor": "$primary",
+    "iconSize": 0.15,
+    "font": "rounded",
+    "accentFont": "serif-italic",
+    "accentWeight": 600,
+    "accentScale": 1.08,
+    "subFont": "rounded"
+  },
+  "device": {
+    "frame": "auto",
+    "color": "#141417",
+    "edge": "#55555d",
+    "width": 0.8,
+    "shadow": 0.22
+  }
+}

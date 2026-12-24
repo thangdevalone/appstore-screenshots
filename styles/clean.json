@@ -1,0 +1,30 @@
+{
+  "name": "clean",
+  "description": "Nền sáng một màu, chữ đậm tối, màu nhấn theo thương hiệu. Hợp app năng suất, công cụ, B2B.",
+  "layout": "center",
+  "background": {
+    "type": "solid",
+    "color": "#f4f5f8"
+  },
+  "text": {
+    "color": "#111318",
+    "accent": "#3b6cff",
+    "subColor": "#5b6070",
+    "align": "center",
+    "size": 0.082,
+    "lineHeight": 1.16,
+    "subSize": 0.038,
+    "weight": 700,
+    "subWeight": 500,
+    "width": 0.84,
+    "top": 0.075,
+    "font": "sans"
+  },
+  "device": {
+    "frame": "iphone",
+    "color": "#1c1c20",
+    "edge": "#8a8a92",
+    "width": 0.74,
+    "shadow": 0.22
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "brand-minimal",
+  "brandDefault": {
+    "primary": "#bb4734"
+  },
+  "description": "Tối giản trắng: không hoạ tiết, chữ mực đậm, nhấn màu app, gạch dưới vẽ tay, máy titan sáng. Hợp app công cụ, cao cấp.",
+  "layout": "center",
+  "background": {
+    "type": "solid",
+    "color": "#ffffff"
+  },
+  "decor": [],
+  "text": {
+    "color": "$ink",
+    "accent": "$primary",
+    "underline": "wave",
+    "underlineColor": "$primary@80",
+    "subColor": "$inkSoft",
+    "align": "center",
+    "size": 0.088,
+    "subSize": 0.035,
+    "weight": 300,
+    "subWeight": 400,
+    "width": 0.82,
+    "iconStyle": "plain",
+    "iconColor": "$primary",
+    "iconSize": 0.1,
+    "featureBg": "$primaryMist",
+    "featureColor": "$ink",
+    "featureIconColor": "$primary",
+    "font": "sans",
+    "accentWeight": 800,
+    "lineHeight": 1.08
+  },
+  "device": {
+    "frame": "auto",
+    "color": "#eceef2",
+    "edge": "#c9ccd3",
+    "width": 0.74,
+    "shadow": 0.16
+  }
+}

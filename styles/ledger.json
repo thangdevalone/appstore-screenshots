@@ -1,0 +1,37 @@
+{
+  "name": "ledger",
+  "description": "Tài chính, báo cáo và biểu đồ",
+  "layout": "bottom",
+  "background": {
+    "type": "pattern",
+    "motif": "ledger",
+    "colors": [
+      "#eaf4ec",
+      "#b9d7ce",
+      "#40a67c"
+    ]
+  },
+  "text": {
+    "font": "mono",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#103d33",
+    "accent": "#006347",
+    "subColor": "#103d33",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "left",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans"
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": 9,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

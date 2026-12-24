@@ -1,0 +1,107 @@
+{
+  "name": "brand-night",
+  "brandDefault": {
+    "primary": "#bb4734"
+  },
+  "description": "Nền đêm, quầng sáng, chữ serif nhấn gradient.",
+  "layoutCycle": [
+    "bottom",
+    "top"
+  ],
+  "background": {
+    "type": "blobs",
+    "span": true,
+    "base": "$primaryNight",
+    "blobs": [
+      {
+        "x": 0.05,
+        "y": 0.0,
+        "r": 0.4,
+        "color": "$primary@70"
+      },
+      {
+        "x": 0.35,
+        "y": 1.0,
+        "r": 0.45,
+        "color": "$primaryDark@90"
+      },
+      {
+        "x": 0.65,
+        "y": 0.05,
+        "r": 0.4,
+        "color": "$primary@60"
+      },
+      {
+        "x": 0.95,
+        "y": 0.95,
+        "r": 0.45,
+        "color": "$primaryDark@90"
+      }
+    ]
+  },
+  "decor": [
+    {
+      "type": "ring",
+      "x": 0.94,
+      "y": 0.038,
+      "r": 0.077,
+      "color": "#ffffff60",
+      "alternate": true
+    },
+    {
+      "type": "sphere",
+      "x": 0.035,
+      "y": 0.945,
+      "r": 0.059,
+      "color": "$primaryLight",
+      "alternate": true
+    },
+    {
+      "type": "dots",
+      "region": [
+        0.04,
+        0.03,
+        0.26,
+        0.15
+      ],
+      "spacing": 0.04,
+      "r": 0.0025,
+      "color": "#ffffff40",
+      "alternate": true
+    }
+  ],
+  "text": {
+    "color": "#ffffff",
+    "accentStyle": "gradient",
+    "accent": "$primaryLight",
+    "accent2": "$secondary",
+    "subColor": "#ffffffb3",
+    "align": "center",
+    "size": 0.092,
+    "subSize": 0.035,
+    "weight": 560,
+    "subWeight": 400,
+    "width": 0.84,
+    "iconStyle": "chip",
+    "iconBg": "$primary@30",
+    "iconColor": "$primaryLight",
+    "iconBorder": "$primaryLight@55",
+    "featureBg": "#ffffff1a",
+    "featureColor": "#ffffff",
+    "featureIconColor": "$primaryLight",
+    "iconSize": 0.15,
+    "font": "serif",
+    "accentFont": "serif-italic",
+    "accentWeight": 500,
+    "lineHeight": 1.05,
+    "subFont": "sans",
+    "subTracking": 0.01
+  },
+  "device": {
+    "frame": "auto",
+    "color": "#141417",
+    "edge": "#6a6a74",
+    "width": 0.8,
+    "shadow": 0.55
+  }
+}

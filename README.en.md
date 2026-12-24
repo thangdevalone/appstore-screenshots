@@ -1,0 +1,53 @@
+# App Store screenshots
+
+[Tiếng Việt](README.md) · [Download ZIPs](https://github.com/thangdevalone/appstore-screenshots/releases/latest) · [Example config](examples/assets.example.json)
+
+Create portrait App Store and Google Play marketing images from **real app screenshots**. Run locally with Python or install as an agent skill. The renderer includes 30 layouts, 41 pre-rendered 3D objects and a panorama mode that exports individual RGB PNG files. No API keys are needed to render.
+
+![41 objects grouped by palette](docs/props.png)
+
+## Install
+
+For Codex and Gemini CLI, install in your personal skills directory.
+
+```bash
+git clone https://github.com/thangdevalone/appstore-screenshots.git "$HOME/.agents/skills/appstore-screenshots"
+```
+
+For Claude Code, use `~/.claude/skills/appstore-screenshots`. For Antigravity, install under `.agents/skills/appstore-screenshots` in your project. Alternatively, extract the skill ZIP into the relevant skills directory. Keep the top-level folder containing SKILL.md. For ChatGPT accounts with plugin ZIP import, use the separate plugin archive. The session needs Python execution and access to your files. A remote chat cannot directly access your simulator.
+
+Example request for an agent
+
+> Use appstore-screenshots on the real captures in shots. Choose a palette from the app, use one consistent panorama, and export five individual iPhone screenshots with English copy. Show me both the strip and the separate panels.
+
+## Run without an agent
+
+From the repository root, use Bash and Python 3.9+ with venv. The first setup may need network access for Pillow and NumPy. On Linux install DejaVu Sans if needed. Typography varies with available fonts. iOS capture requires macOS and Xcode. Android capture requires adb. Neither is needed if you already have images.
+
+```bash
+PY=$(bash scripts/setup.sh)
+"$PY" scripts/props.py --list
+"$PY" scripts/test_layout.py
+cp -n examples/assets.example.json screens.json
+```
+
+Place two portrait captures in `shots/iphone/vi/01-home.png` and `shots/iphone/vi/02-reminder.png`. Edit screens.json to match the app and actual content. Paths are relative to the config. For English, change the language list to `["en"]`, use `text.en` on each screen and put the captures in the matching en folder.
+
+```bash
+"$PY" scripts/render.py screens.json
+"$PY" scripts/gallery.py screens.json --styles clean,signal,spread
+```
+
+For the unmodified example, review `out-assets/preview-vi-6.9.png`. The separate iPhone images are in `out-assets/vi/6.9/`. Upload individual PNGs in screen order. Keep the preview outside the upload. If a caption is too tall, shorten it. If a shot is rejected, check the device and aspect ratio. Use a new output folder when changing the set.
+
+## Design controls
+
+- Use `"style": "auto"` for topic and colour heuristics. Provide an English or Vietnamese topic, e.g. `voice`, `finance` or `travel`. Set `brand.primary` and `brand.secondary` to actual theme colours for reliable branding.
+- Use `spread` for a continuous canvas on tall phones. At aspect ratios below 2.12 and on tablets it uses a conventional layout. Set `styleOverrides.spread.variant` to `skyline` for oversized tilted devices. Optional `styleOverrides.spread.backdrop` takes a local panorama path.
+- Set `asset` on a screen, e.g. `"asset": "mint.wallet"`. Spread uses matte clay assets when the topic matches, on alternate panels only. Extra ornaments are off by default. Use `"asset": false` to disable library selection. For custom placement in a conventional layout, use a decor item such as `{"type":"asset","name":"sand.camera","x":0.09,"y":0.52,"size":0.15}`.
+- The 41 AI-generated objects are transparent PNG sprites in seven sheets, not editable 3D models. Names and source rectangles are in [the catalog](assets/props/catalog.json). These are visual accents. Never replace the actual app interface with generated content.
+- Run `"$PY" scripts/selftest.py` to check all presets on five sizes using synthetic test fixtures. Review actual exports manually. Store approval is not guaranteed.
+
+## Distribution
+
+Lucide and Feather notices are bundled [here](assets/icons/LICENSE-lucide.txt). They cover the icon library only. No separate open-source license is granted for the project's own code or decorative artwork. Supply only screenshots, fonts and other materials you have permission to use. The public archives exclude app captures, private templates and Git history.

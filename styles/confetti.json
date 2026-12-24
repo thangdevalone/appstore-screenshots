@@ -1,0 +1,38 @@
+{
+  "name": "confetti",
+  "description": "Hoàn thành, sự kiện và thành tích",
+  "layout": "center",
+  "background": {
+    "type": "pattern",
+    "motif": "confetti",
+    "colors": [
+      "#fff4d7",
+      "#f0683e",
+      "#127f77"
+    ]
+  },
+  "text": {
+    "font": "rounded",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#16343d",
+    "accent": "#996014",
+    "subColor": "#16343d",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "center",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans",
+    "underline": "wave"
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": 9,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

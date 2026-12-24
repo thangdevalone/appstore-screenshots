@@ -1,0 +1,35 @@
+{
+  "name": "sunset",
+  "description": "Gradient ấm cam-hồng, chữ trắng. Hợp app lifestyle, hẹn hò, ẩm thực, du lịch.",
+  "layout": "bottom",
+  "background": {
+    "type": "linear",
+    "angle": 160,
+    "colors": [
+      "#ff7a59",
+      "#bb4734",
+      "#982f1b"
+    ]
+  },
+  "text": {
+    "color": "#ffffff",
+    "accent": "#fff3b0",
+    "subColor": "#ffffffdd",
+    "align": "center",
+    "size": 0.088,
+    "subSize": 0.04,
+    "weight": 700,
+    "subWeight": 500,
+    "width": 0.86,
+    "top": 0.07,
+    "font": "avenir",
+    "subFont": "avenir"
+  },
+  "device": {
+    "frame": "iphone",
+    "color": "#1a1a1e",
+    "edge": "#6a6a72",
+    "width": 0.8,
+    "shadow": 0.35
+  }
+}

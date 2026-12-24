@@ -1,0 +1,38 @@
+{
+  "name": "cinema",
+  "description": "Video, dựng phim và kho media",
+  "layout": "top",
+  "background": {
+    "type": "pattern",
+    "motif": "cinema",
+    "colors": [
+      "#171716",
+      "#655d50",
+      "#b5965e"
+    ]
+  },
+  "text": {
+    "font": "condensed",
+    "size": 0.092,
+    "weight": 880,
+    "lineHeight": 1.17,
+    "color": "#fff8de",
+    "accent": "#f6c275",
+    "subColor": "#fff8de",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "center",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans",
+    "uppercase": true
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": 9,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}

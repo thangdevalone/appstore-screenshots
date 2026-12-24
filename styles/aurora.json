@@ -1,0 +1,62 @@
+{
+  "name": "aurora",
+  "description": "Nền tối, các đốm màu loang chạy liền qua cả bộ ảnh. Hợp app hiện đại, AI, tài chính, game.",
+  "layout": "bottom",
+  "background": {
+    "type": "blobs",
+    "span": true,
+    "base": "#0c211f",
+    "blobs": [
+      {
+        "x": 0.05,
+        "y": 0.1,
+        "r": 0.55,
+        "color": "#146854"
+      },
+      {
+        "x": 0.3,
+        "y": 0.75,
+        "r": 0.6,
+        "color": "#df9238aa"
+      },
+      {
+        "x": 0.55,
+        "y": 0.2,
+        "r": 0.55,
+        "color": "#4ca49099"
+      },
+      {
+        "x": 0.8,
+        "y": 0.8,
+        "r": 0.6,
+        "color": "#15877caa"
+      },
+      {
+        "x": 0.98,
+        "y": 0.15,
+        "r": 0.5,
+        "color": "#ff8a3d88"
+      }
+    ]
+  },
+  "text": {
+    "color": "#ffffff",
+    "accent": "#ffd36b",
+    "subColor": "#ffffffcc",
+    "align": "center",
+    "size": 0.088,
+    "subSize": 0.04,
+    "weight": 800,
+    "subWeight": 500,
+    "width": 0.86,
+    "top": 0.07,
+    "font": "rounded"
+  },
+  "device": {
+    "frame": "iphone",
+    "color": "#141418",
+    "edge": "#55555e",
+    "width": 0.8,
+    "shadow": 0.55
+  }
+}

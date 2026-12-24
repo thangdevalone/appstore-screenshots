@@ -1,0 +1,41 @@
+{
+  "name": "market",
+  "description": "Mua sắm, thực đơn và giao hàng",
+  "layout": "center",
+  "background": {
+    "type": "pattern",
+    "motif": "market",
+    "colors": [
+      "#fff1cf",
+      "#ffd465",
+      "#f39653"
+    ]
+  },
+  "text": {
+    "font": "rounded",
+    "size": 0.092,
+    "weight": 780,
+    "lineHeight": 1.17,
+    "color": "#522b14",
+    "accent": "#953c10",
+    "subColor": "#522b14",
+    "subWeight": 460,
+    "subSize": 0.036,
+    "align": "center",
+    "width": 0.82,
+    "top": 0.058,
+    "subFont": "sans",
+    "accentStyle": "box",
+    "accentText": "#fff1cf",
+    "accentBg": "#953c10",
+    "accentTilt": -2
+  },
+  "device": {
+    "frame": "auto",
+    "width": 0.76,
+    "shadow": 0.26,
+    "angle": -10,
+    "alternate": true,
+    "bottom": 0.635
+  }
+}
