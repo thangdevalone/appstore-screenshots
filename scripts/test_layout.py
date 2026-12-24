@@ -85,7 +85,11 @@ class LayoutTest(unittest.TestCase):
     def test_asset_library(self):
         import props
         names = [pack+'.'+key for pack,spec in props.CATALOG.items() for key in spec['items']]
-        self.assertEqual(len(set(names)),126)
+        self.assertEqual(len(set(names)),56)
+        self.assertEqual(len(props.INDUSTRIES),20)
+        for key,name in props.INDUSTRIES.items():
+            self.assertEqual(props.select(None,key,0),name)
+            self.assertIsNone(props.select(None,key,2))
         self.assertTrue(set(props.TOPICS.values()).issubset(names))
         for name in names:
             with self.subTest(asset=name):
@@ -93,6 +97,10 @@ class LayoutTest(unittest.TestCase):
                 self.assertEqual(im.mode,'RGBA')
                 self.assertEqual(max(im.size),180)
                 self.assertEqual(im.getchannel('A').getextrema()[0],0)
+                native = props.load(name,4096).getchannel('A')
+                left,top,right,bottom = native.getbbox()
+                self.assertGreater(min(left,top,native.width-right,native.height-bottom),0)
+                self.assertGreaterEqual(native.getextrema()[1],245)
         with self.assertRaises(ValueError):
             props.load('unknown.item',180)
 

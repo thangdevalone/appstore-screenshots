@@ -4,11 +4,13 @@
 
 Dựng ảnh dọc cho App Store và Google Play từ ảnh chụp thật của ứng dụng. Chế độ auto chọn bố cục và nền theo nội dung, màu và độ chi tiết của app. Renderer chạy cục bộ bằng Pillow và NumPy.
 
-## 126 chi tiết nhỏ theo 13 nhóm
+## 36 vật thể đất sét mờ và 20 cụm minh họa 3D
 
-![Thư viện biểu tượng nổi và vật thể mờ](docs/props.png)
+![Thư viện minh họa 3D và vật thể mờ](docs/props.png)
 
-6 vật thể đất sét mờ được tạo bằng AI. 120 biểu tượng nổi được dựng từ nét Lucide bằng [script tạo khối](scripts/build_reliefs.py). Mỗi nhóm lưu trong một ảnh PNG trong suốt. Dùng tên nhóm và tên vật thể để chọn, ví dụ `learn.headphones`, `work.calendar-days` hoặc `travel.map`. Xem [danh mục](assets/props/catalog.json) và [giấy phép Lucide, Feather](assets/icons/LICENSE-lucide.txt). Đây là tài sản 2D đã dựng sẵn.
+Thư viện gồm PNG nền trong suốt do AI tạo, chia thành 11 nhóm. Chạy `python scripts/props.py --export out/png` để tách từng món, thêm `--family scene` để chỉ lấy 20 cụm theo ngành. Xem [danh mục](assets/props/catalog.json).
+
+Với `spread`, đặt `"industry": "shopping"` ở cấp cấu hình để chọn `market.shopping` cho ảnh đầu. Các bố cục khác cần thêm `"asset": "auto"`. Đổi hình riêng cho từng màn bằng `"asset": "studio.education"` hoặc tắt bằng `"asset": false`. Tên ngành là phần sau dấu chấm. Khi đã chọn ngành, các màn sau chỉ có hình nếu chỉ định riêng.
 
 ## Nhập nét vẽ riêng
 
@@ -54,7 +56,7 @@ Xem `out/preview-vi-6.9.png` và các PNG trong `out/vi/6.9/`. Dùng thư mục 
 
 ## Chọn vật thể cho từng màn
 
-Mở [mẫu dùng asset](examples/assets.example.json). Dùng `"asset": "money.wallet"` cùng cấp với id của màn hiển thị ví. Với `spread`, nếu bỏ trường này, skill chọn vật thể mờ từ bộ clay theo chủ đề trên các tấm thứ 1, 3, 5… Mặc định không thêm mũi tên và chấm trang trí. Dùng `"asset": false` để tắt chọn từ thư viện. Với bố cục thường, có thể đặt chính xác vị trí bằng `style.decor`, ví dụ `[{"type":"asset","name":"travel.camera","x":0.09,"y":0.52,"size":0.15}]`.
+Mở [mẫu dùng asset](examples/assets.example.json). Dùng `"asset": "clay.wallet"` cùng cấp với id của màn hiển thị ví. Với `spread`, nếu bỏ trường này, skill chọn vật thể mờ từ bộ clay theo chủ đề trên các tấm thứ 1, 3, 5… Mặc định không thêm mũi tên và chấm trang trí. Dùng `"asset": false` để tắt chọn từ thư viện. Với bố cục thường, có thể đặt chính xác vị trí bằng `style.decor`, ví dụ `[{"type":"asset","name":"trip.camera","x":0.09,"y":0.52,"size":0.15}]`.
 
 ```bash
 "$PY" scripts/props.py --list

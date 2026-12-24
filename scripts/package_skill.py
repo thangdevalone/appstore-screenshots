@@ -8,7 +8,7 @@ NAME = 'appstore-screenshots'
 MANIFEST = {
     '$schema': 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
     'name': NAME,
-    'version': '1.0.0',
+    'version': '1.1.0',
     'description': 'Design localized App Store and Google Play screenshots from real app captures.'
 }
 
@@ -21,9 +21,9 @@ def main():
              'examples/assets.example.json', 'docs/props.png', 'README.en.md',
              'assets/props/catalog.json','assets/icons/LICENSE-lucide.txt', 'assets/icons/lucide.ttf', 'assets/icons/codepoints.json']
     files += ['scripts/' + name for name in (
-        'props.py', 'build_reliefs.py', 'import_lines.py', 'adapt.py', 'custom_frame.py', 'gallery.py', 'import_templates.py', 'patterns.py',
+        'props.py', 'import_lines.py', 'adapt.py', 'custom_frame.py', 'gallery.py', 'import_templates.py', 'patterns.py',
         'render.py', 'selftest.py', 'setup.sh', 'sim.sh', 'spread.py', 'test_layout.py', 'package_skill.py')]
-    files += ['assets/props/'+p+'.png' for p in ('clay','learn','work','money','travel','health','nature','social','media','shop','tools','create','fun')]
+    files += ['assets/props/'+p+'.png' for p in ('clay', 'trip', 'work', 'life', 'play', 'shop', 'market', 'care', 'studio', 'city', 'digital')]
     files += sorted(str(p.relative_to(ROOT)) for p in (ROOT/'styles').glob('*.json'))
     for path in files:
         src = ROOT/path

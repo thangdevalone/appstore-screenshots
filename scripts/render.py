@@ -1555,7 +1555,7 @@ def render_all(cfg, base, langs=None, sizes=None, only=None, quiet=False):
                 asset = sc.get('asset',cfg.get('asset','auto' if panoramic else None))
                 if asset == 'auto':
                     key = cfg.get('_topics',{}).get(sc['id']) or adapt.topic(sc.get('topic',''))
-                    asset = props.TOPICS.get(key) if i % 2 == 0 else None
+                    asset = props.select(key,cfg.get('industry'),i)
                 if asset and panoramic:
                     st['spread']['asset'] = asset
                 elif asset:

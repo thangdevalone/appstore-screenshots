@@ -45,186 +45,117 @@
         1536,
         1024
       ]
-    ]
-  },
-  "learn": {
-    "items": [
-      "book-open",
-      "graduation-cap",
-      "pencil",
-      "notebook-pen",
-      "headphones",
-      "mic",
-      "languages",
-      "library",
-      "bookmark",
-      "school"
     ],
-    "color": "#E17648"
+    "family": "clay"
+  },
+  "trip": {
+    "items": [
+      "suitcase",
+      "compass",
+      "plane",
+      "map",
+      "camera",
+      "island"
+    ],
+    "columns": 3,
+    "family": "clay"
   },
   "work": {
     "items": [
-      "calendar-days",
+      "calendar",
       "clock",
-      "alarm-clock",
-      "list-checks",
-      "clipboard-check",
       "folder",
-      "file-text",
-      "briefcase-business",
-      "timer",
-      "target"
+      "pencil",
+      "lock",
+      "cloud"
     ],
-    "color": "#427BB7"
+    "columns": 3,
+    "family": "clay"
   },
-  "money": {
+  "life": {
     "items": [
-      "wallet",
-      "credit-card",
-      "coins",
-      "piggy-bank",
-      "chart-no-axes-column",
-      "calculator",
-      "receipt",
-      "banknote",
-      "trending-up",
-      "landmark"
-    ],
-    "color": "#359678"
-  },
-  "travel": {
-    "items": [
-      "plane",
-      "map-pin",
-      "map",
-      "compass",
-      "luggage",
-      "camera",
-      "globe",
-      "mountain",
-      "train-front",
-      "car"
-    ],
-    "color": "#259EAA"
-  },
-  "health": {
-    "items": [
-      "heart",
-      "activity",
-      "dumbbell",
-      "apple",
-      "bike",
-      "footprints",
-      "pill",
-      "stethoscope",
-      "droplet",
-      "brain"
-    ],
-    "color": "#D95863"
-  },
-  "nature": {
-    "items": [
+      "plant",
       "sun",
-      "moon",
-      "cloud",
-      "cloud-rain",
-      "snowflake",
-      "tree-pine",
-      "leaf",
-      "flower-2",
-      "sprout",
-      "waves"
+      "drop",
+      "apple",
+      "dumbbell",
+      "moon"
     ],
-    "color": "#70A354"
+    "columns": 3,
+    "family": "clay"
   },
-  "social": {
+  "play": {
     "items": [
-      "message-circle",
-      "mail",
-      "phone",
-      "send",
-      "users",
-      "user-round",
-      "thumbs-up",
-      "smile",
-      "bell",
-      "share-2"
-    ],
-    "color": "#617AC3"
-  },
-  "media": {
-    "items": [
+      "chat",
+      "mic",
+      "trophy",
+      "gamepad",
       "play",
-      "pause",
-      "video",
-      "music",
-      "image",
-      "aperture",
-      "film",
-      "clapperboard",
-      "podcast",
-      "radio"
+      "send"
     ],
-    "color": "#3793B0"
+    "columns": 3,
+    "family": "clay"
   },
   "shop": {
     "items": [
-      "shopping-bag",
-      "shopping-cart",
-      "store",
+      "bag",
+      "coin",
       "gift",
-      "tag",
-      "ticket",
-      "package",
-      "truck",
+      "card",
       "coffee",
-      "utensils"
+      "piggy-bank"
     ],
-    "color": "#C08045"
+    "columns": 3,
+    "family": "clay"
   },
-  "tools": {
+  "market": {
     "items": [
-      "settings",
-      "key-round",
-      "lock",
-      "shield",
-      "check",
-      "search",
-      "scan",
-      "qr-code",
-      "trash-2",
-      "wrench"
+      "shopping",
+      "finance",
+      "delivery",
+      "food"
     ],
-    "color": "#54748E"
+    "columns": 2,
+    "family": "scene"
   },
-  "create": {
+  "care": {
     "items": [
-      "palette",
-      "brush",
-      "pen-tool",
-      "scissors",
-      "layers",
-      "shapes",
-      "lightbulb",
-      "wand-sparkles",
-      "crop",
-      "ruler"
+      "health",
+      "fitness",
+      "sleep",
+      "pets"
     ],
-    "color": "#D76482"
+    "columns": 2,
+    "family": "scene"
   },
-  "fun": {
+  "studio": {
     "items": [
-      "star",
-      "sparkles",
-      "trophy",
-      "medal",
-      "flag",
-      "rocket",
-      "crown",
-      "gamepad-2",
-      "flame",
-      "party-popper"
+      "documents",
+      "education",
+      "photography",
+      "design"
     ],
-    "color": "#E69C2D"
+    "columns": 2,
+    "family": "scene"
+  },
+  "city": {
+    "items": [
+      "housing",
+      "travel",
+      "mobility",
+      "farming"
+    ],
+    "columns": 2,
+    "family": "scene"
+  },
+  "digital": {
+    "items": [
+      "games",
+      "coding",
+      "security",
+      "social"
+    ],
+    "columns": 2,
+    "family": "scene"
   }
 }

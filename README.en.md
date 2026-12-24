@@ -2,9 +2,9 @@
 
 [Tiếng Việt](README.md) · [Download ZIPs](https://github.com/thangdevalone/appstore-screenshots/releases/latest) · [Example config](examples/assets.example.json)
 
-Create portrait App Store and Google Play marketing images from **real app screenshots**. Run locally with Python or install as an agent skill. The renderer includes 30 layouts, 126 matte accents and a panorama mode that exports individual RGB PNG files. No API keys are needed to render.
+Create portrait App Store and Google Play marketing images from **real app screenshots**. Run locally with Python or install as an agent skill. The renderer includes 30 layouts, 56 transparent PNG assets and a panorama mode that exports individual RGB PNG files. No API keys are needed to render.
 
-![126 accents grouped by palette](docs/props.png)
+![36 clay objects and 20 industry scenes](docs/props.png)
 
 ## Install
 
@@ -44,8 +44,9 @@ For the unmodified example, review `out-assets/preview-vi-6.9.png`. The separate
 
 - Use `"style": "auto"` for topic and colour heuristics. Provide an English or Vietnamese topic, e.g. `voice`, `finance` or `travel`. Set `brand.primary` and `brand.secondary` to actual theme colours for reliable branding.
 - Use `spread` for a continuous canvas on tall phones. At aspect ratios below 2.12 and on tablets it uses a conventional layout. Set `styleOverrides.spread.variant` to `skyline` for oversized tilted devices. Optional `styleOverrides.spread.backdrop` takes a local panorama path.
-- Set `asset` on a screen, e.g. `"asset": "money.wallet"`. Spread uses matte clay assets when the topic matches, on alternate panels only. Extra ornaments are off by default. Use `"asset": false` to disable library selection. For custom placement in a conventional layout, use a decor item such as `{"type":"asset","name":"travel.camera","x":0.09,"y":0.52,"size":0.15}`.
-- The library includes six AI-generated clay objects and 120 relief icons rendered from Lucide with scripts/build_reliefs.py. These are PNG sprites in 13 sheets. Keep the Lucide and Feather notices with the reliefs. Names and source rectangles are in [the catalog](assets/props/catalog.json). These are visual accents. Never replace the actual app interface with generated content.
+- Set `asset` on a screen, e.g. `"asset": "clay.wallet"`. Spread uses matte clay assets when the topic matches, on alternate panels only. Extra ornaments are off by default. Use `"asset": false` to disable library selection. For custom placement in a conventional layout, use a decor item such as `{"type":"asset","name":"trip.camera","x":0.09,"y":0.52,"size":0.15}`.
+- Run `python scripts/props.py --export out/png` to export individual transparent PNGs. Add `--family scene` for the 20 industry illustrations or `--family clay` for 36 matte objects. These AI-generated cutouts are indexed in [the catalog](assets/props/catalog.json).
+- In spread mode, set top-level `"industry": "shopping"` to place `market.shopping` on the first panel only. Other layouts also require `"asset": "auto"`. Use the part after the dot of any scene name as the industry. Per-screen `asset` overrides this choice. Use real screenshots for the interface.
 - Run `"$PY" scripts/selftest.py` to check all presets on five sizes using synthetic test fixtures. Review actual exports manually. Store approval is not guaranteed.
 
 ## Import local hand-drawn strokes
