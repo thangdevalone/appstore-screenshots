@@ -83,6 +83,14 @@ def compose(api, entries, size, device, base='.'):
         if sub:
             api.draw_text(page, sub, style, w, end+.038*w, 'sub')
         canvas.alpha_composite(page, (i*w, 0))
+        mark = style['spread'].get('line')
+        if mark:
+            spec = {'type':'line','name':mark,'size':.18,'color':art['ink'],
+                    'x':.15 if low else .82,'y':1-.58*w/h if low else .58*w/h,
+                    'angle':35 if low else -35}
+            layer = Image.new('RGBA',size)
+            api.draw_decor(layer,[spec],unit=w)
+            canvas.alpha_composite(layer,(i*w,0))
         asset = style['spread'].get('asset')
         if asset:
             item = props.load(asset,round(.164*w))

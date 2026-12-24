@@ -85,7 +85,7 @@ class LayoutTest(unittest.TestCase):
     def test_asset_library(self):
         import props
         names = [pack+'.'+key for pack,spec in props.CATALOG.items() for key in spec['items']]
-        self.assertEqual(len(set(names)),41)
+        self.assertEqual(len(set(names)),126)
         self.assertTrue(set(props.TOPICS.values()).issubset(names))
         for name in names:
             with self.subTest(asset=name):
@@ -95,6 +95,19 @@ class LayoutTest(unittest.TestCase):
                 self.assertEqual(im.getchannel('A').getextrema()[0],0)
         with self.assertRaises(ValueError):
             props.load('unknown.item',180)
+
+    def test_line_grouping(self):
+        import import_lines
+        svg = ('<svg><path d="M0 0 C10 10 20 0 30 0"/>'
+               '<path d="M33 2 C40 3 43 10 50 9"/>'
+               '<path d="M300 3 C320 0 340 5 350 7"/></svg>')
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp)/'strokes.svg'
+            f.write_text(svg)
+            motifs = import_lines.split(f, 10)
+            self.assertEqual(len(motifs), 2)
+            self.assertEqual(len(motifs[0][2]), 2)
+            self.assertEqual(import_lines.render(motifs[0]).mode, 'RGBA')
 
     def test_long_word(self):
         style = render.load_style({}, '.')

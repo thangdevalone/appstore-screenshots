@@ -30,8 +30,8 @@ def load(name, extent):
     if 'boxes' in spec:
         box = spec['boxes'][index]
     else:
-        row, col = divmod(index,3)
-        box = (col*512,row*512,(col+1)*512,(row+1)*512)
+        row, col = divmod(index,5)
+        box = (col*320,row*320,(col+1)*320,(row+1)*320)
     item = sheet.crop(box)
     # Ignore near-invisible edge noise in the alpha channel when fitting the sprite.
     alpha = item.getchannel('A').point(lambda a: 0 if a<12 else a)
@@ -53,21 +53,21 @@ def main():
         for pack, spec in CATALOG.items():
             print('  '.join(pack+'.'+key for key in spec['items']))
         return
-    sheet = Image.new('RGB',(1350, 206*len(CATALOG)), '#f6f7fa')
+    sheet = Image.new('RGB',(1850, 164*len(CATALOG)), '#f6f7fa')
     draw = ImageDraw.Draw(sheet)
-    font = ImageFont.load_default(size=20)
+    font = ImageFont.load_default(size=18)
     for row,(pack,spec) in enumerate(CATALOG.items()):
-        y = row*206
+        y = row*164
         dark = row%2
         if dark:
-            draw.rectangle((0,y,sheet.width,y+205),'#132132')
+            draw.rectangle((0,y,sheet.width,y+163),'#132132')
         color = '#ffffff' if dark else '#142538'
-        draw.text((25,y+100),pack,font=font,fill=color,anchor='lm')
+        draw.text((25,y+80),pack,font=font,fill=color,anchor='lm')
         for idx,key in enumerate(spec['items']):
-            item = load(pack+'.'+key,142)
-            x = 245+idx*198
-            sheet.paste(item,(x-item.width//2,y+87-item.height//2),item)
-            draw.text((x,y+178),key,font=font,fill=color,anchor='mm')
+            item = load(pack+'.'+key,100)
+            x = 240+idx*168
+            sheet.paste(item,(x-item.width//2,y+65-item.height//2),item)
+            draw.text((x,y+134),key,font=ImageFont.load_default(size=14 if len(key)>15 else 18),fill=color,anchor='mm')
     args.out.parent.mkdir(parents=True,exist_ok=True)
     sheet.save(args.out)
 

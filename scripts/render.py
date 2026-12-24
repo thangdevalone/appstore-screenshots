@@ -381,7 +381,7 @@ def icon_badge(name, size, color, bg=None, shape='chip', border=None):
 
 def draw_decor(canvas, items, index=0, unit=None):
     """Hoạ tiết. Vẽ bằng code: dots, sphere, ring, tile. Tài sản riêng tuỳ chọn: shape (hình 3D trong
-    assets/shapes, có thể "tint" theo màu app), line (nét vẽ tay trong assets/lines, tô màu "color"),
+    assets/shapes, có thể "tint" theo màu app), line (nét vẽ tay trong assets/local-lines, tô màu "color"),
     icon (icon Lucide, có thể kèm nền "bg")."""
     W, H = canvas.size
     U = unit or W
@@ -407,7 +407,7 @@ def draw_decor(canvas, items, index=0, unit=None):
                 if it.get('tint'):
                     im = tint(im, it['tint'])
             elif kind == 'line':
-                a = load_asset('lines', it['name']).split()[3]
+                a = load_asset('local-lines', it['name']).split()[3]
                 im = Image.new('RGBA', a.size, rgba(it.get('color', '#000000'))[:3] + (0,))
                 im.putalpha(a.point(lambda v: v * rgba(it.get('color', '#000000'))[3] // 255))
             else:
@@ -1560,6 +1560,12 @@ def render_all(cfg, base, langs=None, sizes=None, only=None, quiet=False):
                     st['spread']['asset'] = asset
                 elif asset:
                     st['decor'] = list(st.get('decor',[])) + [dict(type='asset',name=asset,x=.085,y=.53,size=.135)]
+                mark = sc.get('line')
+                if mark:
+                    if panoramic and st['spread'].get('variant')!='skyline':
+                        st['spread']['line'] = mark
+                    elif not panoramic:
+                        st['decor'] = list(st.get('decor',[])) + [dict(type='line',name=mark,x=.915,y=.5,size=.14,color=st['text']['color'])]
                 if panoramic:
                     if not text.get('headline'):
                         continue

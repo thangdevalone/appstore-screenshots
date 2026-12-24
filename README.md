@@ -4,21 +4,15 @@
 
 Dựng ảnh dọc cho App Store và Google Play từ ảnh chụp thật của ứng dụng. Chế độ auto chọn bố cục và nền theo nội dung, màu và độ chi tiết của app. Renderer chạy cục bộ bằng Pillow và NumPy.
 
-## 41 vật thể 3D trong 7 bảng màu
+## 126 chi tiết nhỏ theo 13 nhóm
 
-![Thư viện vật thể theo bảng màu](docs/props.png)
+![Thư viện biểu tượng nổi và vật thể mờ](docs/props.png)
 
-| Bộ | Nội dung gợi ý | Ví dụ |
-|---|---|---|
-| clay | Đất sét mờ, mặc định | `clay.book`, `clay.headphones` |
-| mint | Ví, tiết kiệm, tài chính | `mint.wallet`, `mint.chart` |
-| coral | Cặp đôi, quà tặng, nhật ký | `coral.heart`, `coral.camera` |
-| ice | Bảo mật, đồng bộ, công việc | `ice.shield`, `ice.cloud` |
-| lemon | Thể thao, trò chơi, thành tích | `lemon.shoe`, `lemon.trophy` |
-| sand | Du lịch, bản đồ, nhiếp ảnh | `sand.map`, `sand.island` |
-| tangerine | Học tập, ghi nhớ, nghe nói | `tangerine.headphones`, `tangerine.cards` |
+6 vật thể đất sét mờ được tạo bằng AI. 120 biểu tượng nổi được dựng từ nét Lucide bằng [script tạo khối](scripts/build_reliefs.py). Mỗi nhóm lưu trong một ảnh PNG trong suốt. Dùng tên nhóm và tên vật thể để chọn, ví dụ `learn.headphones`, `work.calendar-days` hoặc `travel.map`. Xem [danh mục](assets/props/catalog.json) và [giấy phép Lucide, Feather](assets/icons/LICENSE-lucide.txt). Đây là tài sản 2D đã dựng sẵn.
 
-Đây là hình 3D tạo bằng AI, lưu dưới dạng PNG nền trong suốt. Mỗi bộ nằm trong một tệp ảnh, renderer lấy từng vật thể theo [danh mục](assets/props/catalog.json). Gói không có mesh hay tệp mô hình 3D.
+## Nhập nét vẽ riêng
+
+Chạy `"$PY" scripts/import_lines.py /path/to/Lines.svg` sau bước cài đặt. Hỗ trợ SVG phẳng với các path tuyệt đối M và C, không có transform. Trình nhập nhóm các đường gần nhau, dùng `--gap 45` để điều chỉnh khoảng cách. Xem `assets/local-lines/preview.png` rồi đặt `"line": "line-01"` cùng cấp với id của màn trong spread thường. Dùng một nét dẫn mắt khi cần. Để điều chỉnh riêng ở bố cục thường, dùng `style.decor` với `{"type":"line","name":"line-01","color":"#204770","x":0.85,"y":0.32,"size":0.18}`. Các nét do bạn nhập chỉ lưu trên máy và không được đóng gói.
 
 ## Dùng với agent
 
@@ -60,7 +54,7 @@ Xem `out/preview-vi-6.9.png` và các PNG trong `out/vi/6.9/`. Dùng thư mục 
 
 ## Chọn vật thể cho từng màn
 
-Mở [mẫu dùng asset](examples/assets.example.json). Dùng `"asset": "mint.wallet"` cùng cấp với id của màn hiển thị ví. Với `spread`, nếu bỏ trường này, skill chọn vật thể mờ từ bộ clay theo chủ đề trên các tấm thứ 1, 3, 5… Mặc định không thêm mũi tên và chấm trang trí. Dùng `"asset": false` để tắt chọn từ thư viện. Với bố cục thường, có thể đặt chính xác vị trí bằng `style.decor`, ví dụ `[{"type":"asset","name":"sand.camera","x":0.09,"y":0.52,"size":0.15}]`.
+Mở [mẫu dùng asset](examples/assets.example.json). Dùng `"asset": "money.wallet"` cùng cấp với id của màn hiển thị ví. Với `spread`, nếu bỏ trường này, skill chọn vật thể mờ từ bộ clay theo chủ đề trên các tấm thứ 1, 3, 5… Mặc định không thêm mũi tên và chấm trang trí. Dùng `"asset": false` để tắt chọn từ thư viện. Với bố cục thường, có thể đặt chính xác vị trí bằng `style.decor`, ví dụ `[{"type":"asset","name":"travel.camera","x":0.09,"y":0.52,"size":0.15}]`.
 
 ```bash
 "$PY" scripts/props.py --list

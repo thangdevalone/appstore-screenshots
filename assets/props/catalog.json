@@ -47,95 +47,184 @@
       ]
     ]
   },
-  "mint": {
+  "learn": {
+    "items": [
+      "book-open",
+      "graduation-cap",
+      "pencil",
+      "notebook-pen",
+      "headphones",
+      "mic",
+      "languages",
+      "library",
+      "bookmark",
+      "school"
+    ],
+    "color": "#E17648"
+  },
+  "work": {
+    "items": [
+      "calendar-days",
+      "clock",
+      "alarm-clock",
+      "list-checks",
+      "clipboard-check",
+      "folder",
+      "file-text",
+      "briefcase-business",
+      "timer",
+      "target"
+    ],
+    "color": "#427BB7"
+  },
+  "money": {
     "items": [
       "wallet",
+      "credit-card",
       "coins",
-      "chart",
       "piggy-bank",
+      "chart-no-axes-column",
       "calculator",
-      "vault"
-    ]
+      "receipt",
+      "banknote",
+      "trending-up",
+      "landmark"
+    ],
+    "color": "#359678"
   },
-  "coral": {
-    "items": [
-      "heart",
-      "gift",
-      "daisy",
-      "letter",
-      "hearts",
-      "camera"
-    ]
-  },
-  "ice": {
-    "items": [
-      "lock",
-      "cloud",
-      "check",
-      "folder",
-      "clock",
-      "shield"
-    ]
-  },
-  "lemon": {
-    "items": [
-      "bolt",
-      "shoe",
-      "dumbbell",
-      "trophy",
-      "bottle",
-      "flame"
-    ]
-  },
-  "sand": {
-    "items": [
-      "luggage",
-      "compass",
-      "jet",
-      "map",
-      "camera",
-      "island"
-    ]
-  },
-  "tangerine": {
+  "travel": {
     "items": [
       "plane",
-      "pin",
-      "calendar",
-      "headphones",
-      "cards"
+      "map-pin",
+      "map",
+      "compass",
+      "luggage",
+      "camera",
+      "globe",
+      "mountain",
+      "train-front",
+      "car"
     ],
-    "boxes": [
-      [
-        0,
-        189,
-        454,
-        557
-      ],
-      [
-        490,
-        161,
-        803,
-        576
-      ],
-      [
-        836,
-        160,
-        1258,
-        590
-      ],
-      [
-        1295,
-        128,
-        1691,
-        599
-      ],
-      [
-        1711,
-        161,
-        2172,
-        610
-      ]
-    ]
+    "color": "#259EAA"
+  },
+  "health": {
+    "items": [
+      "heart",
+      "activity",
+      "dumbbell",
+      "apple",
+      "bike",
+      "footprints",
+      "pill",
+      "stethoscope",
+      "droplet",
+      "brain"
+    ],
+    "color": "#D95863"
+  },
+  "nature": {
+    "items": [
+      "sun",
+      "moon",
+      "cloud",
+      "cloud-rain",
+      "snowflake",
+      "tree-pine",
+      "leaf",
+      "flower-2",
+      "sprout",
+      "waves"
+    ],
+    "color": "#70A354"
+  },
+  "social": {
+    "items": [
+      "message-circle",
+      "mail",
+      "phone",
+      "send",
+      "users",
+      "user-round",
+      "thumbs-up",
+      "smile",
+      "bell",
+      "share-2"
+    ],
+    "color": "#617AC3"
+  },
+  "media": {
+    "items": [
+      "play",
+      "pause",
+      "video",
+      "music",
+      "image",
+      "aperture",
+      "film",
+      "clapperboard",
+      "podcast",
+      "radio"
+    ],
+    "color": "#3793B0"
+  },
+  "shop": {
+    "items": [
+      "shopping-bag",
+      "shopping-cart",
+      "store",
+      "gift",
+      "tag",
+      "ticket",
+      "package",
+      "truck",
+      "coffee",
+      "utensils"
+    ],
+    "color": "#C08045"
+  },
+  "tools": {
+    "items": [
+      "settings",
+      "key-round",
+      "lock",
+      "shield",
+      "check",
+      "search",
+      "scan",
+      "qr-code",
+      "trash-2",
+      "wrench"
+    ],
+    "color": "#54748E"
+  },
+  "create": {
+    "items": [
+      "palette",
+      "brush",
+      "pen-tool",
+      "scissors",
+      "layers",
+      "shapes",
+      "lightbulb",
+      "wand-sparkles",
+      "crop",
+      "ruler"
+    ],
+    "color": "#D76482"
+  },
+  "fun": {
+    "items": [
+      "star",
+      "sparkles",
+      "trophy",
+      "medal",
+      "flag",
+      "rocket",
+      "crown",
+      "gamepad-2",
+      "flame",
+      "party-popper"
+    ],
+    "color": "#E69C2D"
   }
 }
